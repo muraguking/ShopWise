@@ -1,0 +1,119 @@
+/* ShopWise Design System */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+    --color-white: #FFFFFF;
+    --color-cream: #F5F0E8;
+    --color-cream-dark: #EDE7D9;
+    --color-green-primary: #2D6A2D;
+    --color-green-light: #4A9B4A;
+    --color-green-pale: #EAF3DE;
+    --color-black: #111111;
+    --color-gray-text: #444444;
+    --color-gray-muted: #888888;
+    --color-border: #D6CFC0;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-black);
+    background-color: var(--color-cream);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+button, .btn {
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 600;
+    border: none;
+    outline: none;
+    transition: var(--transition);
+}
+
+/* Base Layout Classes */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 80px 0;
+}
+
+section.white {
+    background-color: var(--color-white);
+}
+
+section.cream {
+    background-color: var(--color-cream);
+}
+
+/* Helpers */
+.text-center { text-align: center; }
+.mb-2 { margin-bottom: 2rem; }
+.mt-2 { margin-top: 2rem; }
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--color-green-primary);
+    color: var(--color-white);
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-green-light);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--color-green-primary);
+    color: var(--color-green-primary);
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+.btn-outline:hover {
+    background-color: var(--color-green-pale);
+}
+
+/* Badges */
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: var(--color-green-pale);
+    color: var(--color-green-primary);
+}

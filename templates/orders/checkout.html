@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="white">
+    <div class="container">
+        <h1 style="font-size: 2.5rem; margin-bottom: 40px;">Checkout</h1>
+
+        <div class="checkout-steps mb-2" style="display: flex; justify-content: space-between; position: relative;">
+            <div style="flex: 1; text-align: center; position: relative; z-index: 1;">
+                <div style="width: 40px; height: 40px; background: var(--color-green-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: 700;">1</div>
+                <span style="font-size: 0.9rem; font-weight: 600;">Shipping</span>
+            </div>
+            <div style="flex: 1; text-align: center; position: relative; z-index: 1;">
+                <div style="width: 40px; height: 40px; background: var(--color-cream-dark); color: grey; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: 700;">2</div>
+                <span style="font-size: 0.9rem; color: grey;">Delivery</span>
+            </div>
+            <div style="flex: 1; text-align: center; position: relative; z-index: 1;">
+                <div style="width: 40px; height: 40px; background: var(--color-cream-dark); color: grey; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: 700;">3</div>
+                <span style="font-size: 0.9rem; color: grey;">Payment</span>
+            </div>
+            <div style="flex: 1; text-align: center; position: relative; z-index: 1;">
+                <div style="width: 40px; height: 40px; background: var(--color-cream-dark); color: grey; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: 700;">4</div>
+                <span style="font-size: 0.9rem; color: grey;">Review</span>
+            </div>
+            <div style="position: absolute; top: 20px; left: 10%; right: 10%; height: 2px; background: var(--color-cream-dark); z-index: 0;"></div>
+        </div>
+
+        <div style="display: flex; gap: 40px; align-items: flex-start;">
+            <!-- Shipping Form -->
+            <div style="flex-grow: 1; background-color: var(--color-cream); padding: 40px; border-radius: var(--radius); border: 1px solid var(--color-border);">
+                <h3 style="margin-bottom: 30px;">Shipping Address</h3>
+                <form action="#" method="POST" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div style="grid-column: span 2;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Full Name</label>
+                        <input type="text" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--color-border);">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Phone Number</label>
+                        <input type="text" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--color-border);">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">City</label>
+                        <input type="text" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--color-border);">
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Address Line 1</label>
+                        <input type="text" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--color-border);">
+                    </div>
+                </form>
+                
+                <h3 style="margin: 40px 0 20px;">Payment Method</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                     <button onclick="showMpesaComingSoon()" class="btn-outline" style="padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-width: 2px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg" alt="M-Pesa" style="height: 30px;">
+                        <span>M-Pesa (Mobile Money)</span>
+                     </button>
+                     <button class="btn-outline" style="padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-width: 2px;">
+                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        <span>Card Payment</span>
+                     </button>
+                </div>
+            </div>
+
+            <!-- Side Summary -->
+            <div style="flex: 0 0 350px;">
+                <div style="background-color: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 25px;">
+                    <h3 style="margin-bottom: 20px;">Your Order</h3>
+                    <div style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
+                        <!-- Products Summary -->
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                             <div style="width: 50px; height: 50px; background: #eee; border-radius: 4px;"></div>
+                             <div>
+                                 <p style="font-weight: 600; font-size: 0.9rem;">Product Name x 1</p>
+                                 <p style="color: grey; font-size: 0.8rem;">KES 0.00</p>
+                             </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem;">
+                        <span>Subtotal</span>
+                        <span>KES 0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem;">
+                        <span>Shipping</span>
+                        <span>KES 500.00</span>
+                    </div>
+                    <div style="border-top: 1px solid var(--color-border); padding-top: 15px; margin-top: 15px; display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem;">
+                        <span>Total</span>
+                        <span>KES 500.00</span>
+                    </div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 30px; padding: 15px;">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

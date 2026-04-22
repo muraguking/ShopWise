@@ -1,0 +1,48 @@
+{% if messages %}
+<div class="messages-container">
+    {% for message in messages %}
+    <div class="message message-{{ message.tags }}">
+        {{ message }}
+        <span class="close-msg" onclick="this.parentElement.remove()">&times;</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<style>
+.messages-container {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 2000;
+}
+.message {
+    background-color: var(--color-white);
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 10px;
+    border-left: 4px solid var(--color-green-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+    animation: slideIn 0.3s ease;
+}
+.message-error { border-left-color: #e74c3c; }
+.message-warning { border-left-color: #f1c40f; }
+.message-info { border-left-color: #3498db; }
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.close-msg {
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-gray-muted);
+}
+</style>

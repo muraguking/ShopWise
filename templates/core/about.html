@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | ShopWise{% endblock %}
+
+{% block content %}
+<!-- SECTION 1: HERO BANNER -->
+<section class="about-hero cream">
+    <div class="container container-flex">
+        <div class="hero-content">
+            <span class="pill-label">Our Story</span>
+            <h1>We're on a mission to make shopping smarter.</h1>
+            <p class="subtext">
+                ShopWise was built to give every Kenyan access to 
+                quality products, honest prices, and a shopping 
+                experience they can actually trust.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'products:product_list' %}" class="btn btn-primary-green">Shop Now</a>
+                <a href="{% url 'core:contact' %}" class="btn btn-outline-green">Contact Us</a>
+            </div>
+            <div class="trust-badges">
+                <div class="badge-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Free Returns</span>
+                </div>
+                <div class="badge-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Secure Payments</span>
+                </div>
+                <div class="badge-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Fast Delivery</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card">
+                <div class="stat-item">
+                    <h2 class="stat-number green-text">50,000+</h2>
+                    <p class="stat-label">Happy customers across Kenya</p>
+                </div>
+                <div class="divider"></div>
+                <div class="stat-item">
+                    <h2 class="stat-number green-text">10,000+</h2>
+                    <p class="stat-label">Products from 500+ trusted brands</p>
+                </div>
+                <div class="divider"></div>
+                <div class="stat-item">
+                    <h2 class="stat-number green-text">98%</h2>
+                    <p class="stat-label">Customer satisfaction rate</p>
+                </div>
+            </div>
+            <div class="faint-circle"></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2: OUR STORY -->
+<section class="about-story white">
+    <div class="container container-flex">
+        <div class="story-left">
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year">2021</span>
+                        <p>ShopWise was founded with a single goal: make online shopping fair.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year">2022</span>
+                        <p>We launched our mobile platform and reached 10,000 customers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year">2024</span>
+                        <p>Today we serve 50,000+ customers with 10,000+ products nationwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="story-right">
+            <span class="pill-label">Who We Are</span>
+            <h2>Built by Kenyans, for Kenyans.</h2>
+            <p>
+                ShopWise was born from a simple frustration — shopping 
+                online in Kenya was harder than it needed to be. Prices 
+                were unpredictable, delivery was unreliable, and trust 
+                was hard to come by.
+            </p>
+            <p>
+                We set out to change that. Today, ShopWise is one of 
+                Kenya's most trusted online shopping destinations — a 
+                place where you find everything you need, from the 
+                latest electronics to everyday groceries, all under 
+                one roof.
+            </p>
+            <blockquote class="pull-quote">
+                "We don't just want you to shop with us once — 
+                we want to earn your trust every single time."
+                <cite>— The ShopWise Team</cite>
+            </blockquote>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: OUR VALUES -->
+<section class="about-values cream">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>What We Stand For</h2>
+            <p class="subtext">Every decision we make comes back to these four principles.</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="icon-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h3>Trust & Transparency</h3>
+                <p>No hidden fees, no fake reviews. What you see is exactly what you get — always.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </div>
+                <h3>Fast & Reliable Delivery</h3>
+                <p>We move quickly so you don't have to wait. Your order, on time, every time.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                </div>
+                <h3>Always Improving</h3>
+                <p>We listen to every customer and keep making ShopWise better, every single day.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <h3>Community First</h3>
+                <p>We grow when our customers grow. This platform was built for the people who use it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4: MEET THE TEAM -->
+<section class="about-team white">
+    <div class="container text-center">
+        <div class="section-header">
+            <h2>The People Behind ShopWise</h2>
+            <p class="subtext">A small but passionate team building something great.</p>
+        </div>
+        <div class="team-row">
+            <div class="team-card">
+                <div class="avatar-circle">AK</div>
+                <h3>Amina Kamau</h3>
+                <p class="role">Co-Founder & CEO</p>
+                <p class="bio">Passionate about making e-commerce accessible to every Kenyan household.</p>
+                <div class="social-row">
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="avatar-circle">JO</div>
+                <h3>James Odhiambo</h3>
+                <p class="role">Head of Technology</p>
+                <p class="bio">Building the systems that power 10,000+ daily transactions reliably.</p>
+                <div class="social-row">
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="avatar-circle">FM</div>
+                <h3>Faith Mwangi</h3>
+                <p class="role">Customer Experience Lead</p>
+                <p class="bio">Making sure every customer leaves happier than when they arrived.</p>
+                <div class="social-row">
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 5: STATS STRIP -->
+<section class="about-stats green-bg">
+    <div class="container stats-row">
+        <div class="stat-col">
+            <h2 class="stat-counter" data-target="50000">0</h2>
+            <span>Customers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-col">
+            <h2 class="stat-counter" data-target="10000">0</h2>
+            <span>Products</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-col">
+            <h2 class="stat-counter" data-target="500">0</h2>
+            <span>Brands</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-col">
+            <h2 class="stat-counter" data-target="98">0</h2>
+            <span>Satisfaction</span>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 6: CTA BANNER -->
+<section class="about-cta cream">
+    <div class="container text-center">
+        <h2>Ready to start shopping smarter?</h2>
+        <p>Join 50,000+ Kenyans who trust ShopWise every day.</p>
+        <div class="cta-actions">
+            <a href="{% url 'products:product_list' %}" class="btn btn-primary-green">Browse Products</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-outline-green">Create Account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

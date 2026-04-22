@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}{{ product.name }} | ShopWise{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="product-detail-page bg-cream">
+    <!-- Breadcrumb Bar -->
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="{% url 'core:home' %}">Home</a>
+                <span class="separator">/</span>
+                <a href="{% url 'products:category_products' product.category.slug %}">{{ product.category.name }}</a>
+                <span class="separator">/</span>
+                <span class="current">{{ product.name }}</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Product Section -->
+    <section class="product-hero">
+        <div class="container">
+            <div class="product-hero-grid">
+                <!-- Left: Gallery -->
+                <div class="product-gallery" id="productGallery">
+                    <div class="main-image-container zoom-container" id="mainImageContainer">
+                        {% if product.is_new_arrival %}
+                            <span class="product-label label-new">NEW</span>
+                        {% endif %}
+                        {% if product.compare_price > product.price %}
+                            <span class="product-label label-sale">SALE</span>
+                        {% endif %}
+                        
+                        <img src="{{ primary_image.image.url }}" alt="{{ product.name }}" id="mainProductImage" class="zoom-image">
+                        <div class="zoom-lens" id="zoomLens"></div>
+                        <div class="zoom-result" id="zoomResult"></div>
+                    </div>
+                    
+                    {% if other_images %}
+                    <div class="thumbnail-strip" id="thumbnailStrip">
+                        <div class="thumb active" data-image="{{ primary_image.image.url }}">
+                            <img src="{{ primary_image.image.url }}" alt="{{ product.name }} thumb">
+                        </div>
+                        {% for img in other_images %}
+                        <div class="thumb" data-image="{{ img.image.url }}">
+                            <img src="{{ img.image.url }}" alt="{{ product.name }} thumb">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Right: Product Info -->
+                <div class="product-info-panel sticky-panel">
+                    <div class="product-header">
+                        <div class="brand-line">Premium Collection</div>
+                        <h1 class="product-title">{{ product.name }}</h1>
+                        
+                        <div class="rating-summary">
+                            <div class="stars">
+                                {% for i in "12345" %}
+                                    <i class="star {% if forloop.counter <= avg_rating %}filled{% endif %}">★</i>
+                                {% endfor %}
+                            </div>
+                            <span class="review-count">({{ review_count }} Verified Reviews)</span>
+                        </div>
+                    </div>
+
+                    <div class="product-price-box">
+                        <div class="current-price">${{ product.price|floatformat:2|intcomma }}</div>
+                        {% if product.compare_price %}
+                        <div class="original-price">${{ product.compare_price|floatformat:2|intcomma }}</div>
+                        <div class="discount-badge">-{{ product.discount_percentage }}% OFF</div>
+                        {% endif %}
+                    </div>
+
+                    {% if saved_amount > 0 %}
+                    <div class="savings-alert">
+                        <i class="icon-tag"></i> You save <strong>${{ saved_amount|floatformat:2|intcomma }}</strong> today!
+                    </div>
+                    {% endif %}
+
+                    <div class="product-short-desc">
+                        {{ product.description|truncatewords:30 }}
+                    </div>
+
+                    <!-- Stock Status -->
+                    <div class="stock-status-box">
+                        <div class="stock-info">
+                            {% if product.stock > 0 %}
+                                <span class="status-in">In Stock</span>
+                                <span class="stock-count">{{ product.stock }} items left</span>
+                            {% else %}
+                                <span class="status-out">Out of Stock</span>
+                            {% endif %}
+                        </div>
+                        <div class="stock-progress">
+                            <div class="progress-bar" style="width: {{ stock_percentage }}%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="product-actions-grid">
+                        <div class="quantity-stepper">
+                            <button type="button" class="step-btn minus" id="qtyMinus">-</button>
+                            <input type="number" id="productQty" value="1" min="1" max="{{ product.stock }}" readonly>
+                            <button type="button" class="step-btn plus" id="qtyPlus">+</button>
+                        </div>
+                        
+                        <button class="btn-primary add-to-cart-btn" id="addToCartBtn" data-product-id="{{ product.id }}">
+                            <span class="btn-text">Add to Cart</span>
+                            <span class="btn-icon">🛒</span>
+                        </button>
+                    </div>
+
+                    <div class="secondary-actions">
+                        <button class="btn-wishlist {% if in_wishlist %}active{% endif %}" id="wishlistBtn" data-product-id="{{ product.id }}">
+                            <span class="icon">♥</span> 
+                            <span class="text">{% if in_wishlist %}In Wishlist{% else %}Add to Wishlist{% endif %}</span>
+                        </button>
+                        <button class="btn-share" id="shareBtn">
+                            <span class="icon">↗</span> Share
+                        </button>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="feature-pills">
+                        <div class="pill"><i class="icon">🚚</i> Free Shipping</div>
+                        <div class="pill"><i class="icon">🛡️</i> 2 Year Warranty</div>
+                        <div class="pill"><i class="icon">↩️</i> 30-Day Returns</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Info Tabs -->
+    <section class="product-details-tabs">
+        <div class="container">
+            <div class="tabs-header" id="productTabs">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="specs">Specifications</button>
+                <button class="tab-btn" data-tab="reviews">Reviews ({{ review_count }})</button>
+                <button class="tab-btn" data-tab="delivery">Delivery & Returns</button>
+            </div>
+            
+            <div class="tabs-content">
+                <!-- Description Tab -->
+                <div class="tab-pane active" id="description">
+                    <div class="rich-text">
+                        {{ product.description|linebreaks }}
+                    </div>
+                </div>
+                
+                <!-- Specs Tab -->
+                <div class="tab-pane" id="specs">
+                    <table class="specs-table">
+                        <tbody>
+                            <tr>
+                                <td>Brand</td>
+                                <td>ShopWise Selection</td>
+                            </tr>
+                            <tr>
+                                <td>Category</td>
+                                <td>{{ product.category.name }}</td>
+                            </tr>
+                            <tr>
+                                <td>Stock Status</td>
+                                <td>{{ product.stock }} units available</td>
+                            </tr>
+                            <!-- Dynamic specs can go here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Reviews Tab -->
+                <div class="tab-pane" id="reviews">
+                    <div class="reviews-grid">
+                        <div class="reviews-summary-card">
+                            <div class="total-rating">{{ avg_rating|floatformat:1 }}</div>
+                            <div class="stars">
+                                {% for i in "12345" %}
+                                    <i class="star {% if forloop.counter <= avg_rating %}filled{% endif %}">★</i>
+                                {% endfor %}
+                            </div>
+                            <p class="summary-text">{{ review_count }} users have shared their experience.</p>
+                            
+                            <div class="rating-bars">
+                                {% for rating, data in rating_breakdown.items reversed %}
+                                <div class="rating-row">
+                                    <span class="label">{{ rating }} ★</span>
+                                    <div class="bar-bg">
+                                        <div class="bar-fill" style="width: {{ data.percentage }}%;"></div>
+                                    </div>
+                                    <span class="count">{{ data.count }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div class="reviews-list-container">
+                            <div class="list-header">
+                                <h3>Customer Reviews</h3>
+                                <button class="btn-outline write-review-btn" id="openReviewModal">Write a Review</button>
+                            </div>
+                            
+                            <div class="reviews-list" id="reviewsList">
+                                {% for review in reviews %}
+                                <div class="review-card">
+                                    <div class="review-header">
+                                        <div class="user-info">
+                                            <div class="user-avatar">{{ review.user.username|slice:":1"|upper }}</div>
+                                            <div class="user-meta">
+                                                <div class="name">{{ review.user.get_full_name|default:review.user.username }}</div>
+                                                <div class="date">{{ review.created_at|date:"M d, Y" }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="star {% if forloop.counter <= review.rating %}filled{% endif %}">★</i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="review-body">
+                                        <p>{{ review.comment }}</p>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <p class="empty-msg">No reviews yet. Be the first to review this product!</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Tab -->
+                <div class="tab-pane" id="delivery">
+                    <div class="delivery-info">
+                        <h3>Shipping Policy</h3>
+                        <p>We offer standard shipping (3-5 business days) and express shipping (1-2 business days). All orders are processed within 24 hours.</p>
+                        <h3>Return Policy</h3>
+                        <p>Enjoy hassle-free returns within 30 days of purchase. Items must be in their original packaging and condition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">You May Also Like</h2>
+            <div class="products-grid">
+                {% for related in related_products %}
+                <div class="product-card">
+                    <a href="{% url 'products:product_detail' related.slug %}" class="card-link">
+                        <div class="image-box">
+                            <img src="{{ related.get_primary_image_url }}" alt="{{ related.name }}">
+                        </div>
+                        <div class="card-info">
+                            <h3 class="name">{{ related.name }}</h3>
+                            <div class="price">${{ related.price }}</div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed (Dynamic) -->
+    <section class="recently-viewed hide" id="recentlyViewedSection">
+        <div class="container">
+            <h2 class="section-title">Recently Viewed</h2>
+            <div class="products-grid" id="recentlyViewedGrid">
+                <!-- JS Populated -->
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Review Modal (Hidden) -->
+<div class="modal-overlay hide" id="reviewModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3>Share Your Experience</h3>
+            <button class="close-modal" id="closeReviewModal">&times;</button>
+        </div>
+        <form id="reviewForm" class="modal-form">
+            <div class="form-group">
+                <label>Rating</label>
+                <div class="star-rating-input" id="starRatingInput">
+                    <span data-value="1">★</span>
+                    <span data-value="2">★</span>
+                    <span data-value="3">★</span>
+                    <span data-value="4">★</span>
+                    <span data-value="5">★</span>
+                </div>
+                <input type="hidden" name="rating" id="selectedRating" value="5">
+            </div>
+            <div class="form-group">
+                <label>Your Comment</label>
+                <textarea name="comment" id="reviewComment" placeholder="What did you like or dislike?" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full">Submit Review</button>
+        </form>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+{% endblock %}

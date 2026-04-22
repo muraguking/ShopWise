@@ -1,0 +1,25 @@
+<div class="product-card">
+    <a href="{{ product.get_absolute_url }}">
+        <img src="{{ product.primary_image.image.url|default:'https://via.placeholder.com/300' }}" alt="{{ product.name }}" class="product-image">
+    </a>
+    <div class="product-info">
+        <p class="product-cat">{{ product.category.name }}</p>
+        <h3 class="product-name"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+        <div class="product-rating">
+            <span>★ {{ product.rating_avg }}</span>
+            <span style="color: grey; font-size: 0.8rem;">({{ product.review_count }} reviews)</span>
+        </div>
+        <div class="product-price">
+            KES {{ product.price }}
+            {% if product.compare_price %}
+            <span class="old-price">KES {{ product.compare_price }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="product-actions mt-2" style="display: flex; gap: 10px;">
+        <button class="btn-primary js-add-to-cart" data-product-id="{{ product.id }}" style="flex-grow: 1; padding: 10px;">Add to Cart</button>
+        <button class="btn-outline js-toggle-wishlist" data-product-id="{{ product.id }}" style="padding: 10px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 00-7.78-7.78z"></path></svg>
+        </button>
+    </div>
+</div>

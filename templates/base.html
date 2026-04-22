@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShopWise | Shop Smarter. Live Better.{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Shop online for the best electronics, fashion, beauty, and home products at ShopWise.{% endblock %}">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% include 'partials/_header.html' %}
+    {% include 'partials/_messages.html' %}
+
+    <main id="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% include 'partials/_footer.html' %}
+
+    <!-- JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
